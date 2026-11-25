@@ -131,7 +131,7 @@ window.THEME = {
 
   /* ---------- Illustrations des cartes de la révélation ---------- */
   illustrations: {
-    chaton: 'theme/illustrations/chaton.svg',       // la photo de Khao Niao
+    chaton: 'theme/illustrations/chaton.jpg',       // la photo de Khao Niao
     carnet: 'theme/illustrations/carnet-ayaan.svg'  // la page des paris d'Ayaan
   },
 

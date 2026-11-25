@@ -43,7 +43,7 @@ out.push(ecrire('fouilles/impermeable.svg', sansZones(A.SC_MANTEAU())));
 out.push(ecrire('fouilles/escalier.svg', sansZones(A.SC_MARCHES())));
 
 // 4. Illustrations des cartes
-out.push(ecrire('illustrations/chaton.svg', A.SC_CHATON()));
+out.push(ecrire('illustrations/chaton.jpg', A.SC_CHATON()));
 out.push(ecrire('illustrations/carnet-ayaan.svg', A.SC_CARNET()));
 
 // 5. Vidéo de KN-01 (nuit) et scène du baiser : un fond + trois calques animés
