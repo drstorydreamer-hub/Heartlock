@@ -51,6 +51,20 @@ Les chemins partent du dossier qui contient `index.html`. Ne supprime ni les vir
 - Les volumes se règlent dans `musique.volumes`, entre 0 (muet) et 1 (fort).
 - Si un fichier manque ou ne se lit pas, le jeu joue un petit son de secours à la place.
 
+## Pluie
+
+La pluie à l'écran est désactivée : dans `theme.js`, rubrique « Pluie », `actif: false`. Remets `actif: true` pour la retrouver, et règle `gouttes` pour son intensité.
+Le son `musique.pluie` n'est pas concerné. Pour le couper aussi, remplace son chemin par `null`.
+
+## Vidéo de fin
+
+`video/fin.mp4` est jouée en plein écran juste avant l'écran « Tu le savais. », avec un bouton « Passer ». Pendant qu'elle joue, la musique de fond, le son de pluie et la playlist se mettent en pause.
+
+- Pour mettre ta vidéo, remplace `video/fin.mp4` (format `.mp4` conseillé, lisible partout, iPhone compris).
+- Pour plusieurs vidéos à la suite : dans `theme.js`, `fin: { video: ['theme/video/fin-1.mp4', 'theme/video/fin-2.mp4'] }`.
+- Pour ne plus avoir de vidéo de fin : `fin: { video: null }`.
+- La vidéo fournie est un épilogue fabriqué avec les images du jeu. Pour la refaire après avoir changé des images : `node outils/generer-video-fin.js`.
+
 ## La playlist d'Ayaan
 
 Le jeu contient un vrai lecteur de musique, avec les sept chansons de l'énigme 1. On l'ouvre avec le bouton **Playlist** : sur l'écran titre, dans la barre du haut pendant la partie, ou depuis l'énigme 1.

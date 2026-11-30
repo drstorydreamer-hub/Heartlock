@@ -51,7 +51,7 @@ const ding=ok=>son(ok?'bonneReponse':'mauvaiseReponse');
 
 /* --- Pluie sur canvas --- */
 let rainV=.4,gouttes=[];
-function pluie(){const c=$('#rain'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
+function pluie(){if(T.pluie?.actif===false){$('#rain').hidden=true;return}const c=$('#rain'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
  for(let i=0;i<(T.pluie?.gouttes??340);i++)gouttes.push({x:Math.random(),y:Math.random(),l:10+Math.random()*22,v:.6+Math.random()*.8});
  function f(){x.clearRect(0,0,c.width,c.height);const nb=Math.floor(gouttes.length*rainV);x.strokeStyle=T.pluie?.couleur||'rgba(150,112,196,.36)';x.lineWidth=1.2;x.beginPath();
   for(let i=0;i<nb;i++){const g=gouttes[i],a=g.x*c.width,b=g.y*c.height;x.moveTo(a,b);x.lineTo(a-g.l*.16,b+g.l);if(!calme){g.y+=.016*g.v;g.x-=.0022*g.v;if(g.y>1){g.y=-.05;g.x=Math.random()*1.1}if(g.x<0)g.x+=1}}
@@ -229,7 +229,17 @@ function decorBaiser(){$('#cast').innerHTML='';actifs={g:null,d:null};const o=el
  o.onclick=e=>{e.stopPropagation();if(i<ph.length){p.textContent=ph[i++];if(i===2)p.classList.add('fort')}else{o.remove();suivant()}}}
 
 /* --- Fin --- */
-function ecranFin(){const h=G.hints,m=h===0?'Aucun indice demandé. Sarawin l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
+/* Vidéo(s) de fin, réglées dans theme.js (fin.video) : jouées l'une après l'autre avant l'écran final */
+function videosFin(suite){const v=T.fin?.video;const L=(Array.isArray(v)?v:[v]).filter(Boolean);if(!L.length)return suite();
+ videCast();$('#dlg').hidden=true;if(lectJoue())lectPause();const fondEtait=fondA&&!fondA.a.paused;if(fondA)fondA.a.pause();if(pluieA)pluieA.a.pause();
+ const o=el('div','vfin');o.innerHTML='<video playsinline controls preload="auto"></video><button class="btn sec vfin-passer" type="button">Passer ▸</button>';$('#app').append(o);
+ const vid=o.querySelector('video');let k=0;
+ const fini=()=>{o.remove();if(G.son){if(fondEtait)volFond();volPluie()}suite()};
+ const lance=()=>{if(k>=L.length)return fini();vid.src=L[k++];vid.muted=!G.son;vid.play().catch(()=>{})};
+ vid.addEventListener('ended',lance);vid.addEventListener('error',lance);
+ o.querySelector('.vfin-passer').onclick=e=>{e.stopPropagation();vid.pause();lance()};lance()}
+function ecranFin(){videosFin(ecranFinal)}
+function ecranFinal(){const h=G.hints,m=h===0?'Aucun indice demandé. Sarawin l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
  videCast();$('#dlg').hidden=true;const z=$('#fin');z.hidden=false;z.innerHTML=`<p class="sur" style="color:var(--rose)">Affaire classée</p><h2>Tu le savais.</h2><p>${m}</p>`;const b=bouton('Rejouer l’enquête',()=>demande('Recommencer l’enquête depuis le début ?',reset));z.append(b);son('victoire');sauve()}
 
 /* --- Carnet --- */

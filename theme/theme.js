@@ -102,8 +102,18 @@ window.THEME = {
     magasin:        'theme/decors/magasin.png'
   },
 
-  /* ---------- Pluie animée ---------- */
-  pluie: { couleur: 'rgba(150,112,196,.36)', gouttes: 340 },
+  /* ---------- Pluie animée ----------
+     actif : false = plus aucune goutte à l'écran (true pour la remettre).
+     Le son « pluie » (dans musique) n'est pas concerné : pour le couper aussi, mets musique.pluie à null.
+     gouttes : nombre de gouttes. couleur : couleur des gouttes. */
+  pluie: { actif: false, couleur: 'rgba(150,112,196,.36)', gouttes: 340 },
+
+  /* ---------- Vidéo de fin ----------
+     Jouée en plein écran juste avant l'écran « Tu le savais. », avec un bouton « Passer ».
+     Remplace theme/video/fin.mp4 par ta vidéo, ou indique un autre fichier.
+     Plusieurs vidéos à la suite : video: ['theme/video/fin-1.mp4', 'theme/video/fin-2.mp4']
+     null = pas de vidéo de fin. */
+  fin: { video: 'theme/video/fin.mp4' },
 
   /* ---------- Fouilles ----------
      L'image à fouiller et les zones où l'on peut toucher.
