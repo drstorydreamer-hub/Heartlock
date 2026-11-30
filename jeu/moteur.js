@@ -110,10 +110,14 @@ function tel(st){const T=el('div','tel',`<header>${st.chat}<small>${st.h}</small
  T.onclick=pas;pas();pas();pas()}
 
 /* --- Vidéo --- */
-function calques(k){const V=T.video?.[k]||{};if(V.fichier)return`<video src="${echap(V.fichier)}" playsinline preload="auto"></video>`;
+function calques(k){const V=T.video?.[k]||{};if(V.fichier)return`<video src="${echap(V.fichier)}" data-k="${k}" playsinline preload="auto"></video>`;
+ return calquesImages(k)}
+/* Si le fichier vidéo indiqué n'existe pas (encore), on affiche les calques dessinés à la place. */
+function secoursVideo(box,onSecours){const vid=box.querySelector('video[data-k]');if(!vid)return;vid.addEventListener('error',()=>{const t=document.createElement('template');t.innerHTML=calquesImages(vid.dataset.k);vid.replaceWith(...t.content.childNodes);box.classList.remove('joue');box.offsetWidth;box.classList.add('joue');onSecours&&onSecours()},{once:true})}
+function calquesImages(k){const V=T.video?.[k]||{};
  return imgTag(V.fond)+imgTag(V.gauche,'sil-a')+imgTag(V.droite,'sil-b')+imgTag(V.main,'mainj')}
 function blocVideo(){const v=el('div','video',calques('nuit')+'<div class="osd">KN-01 · 01/01/2000</div><div class="osd b" id="tc">00:00 / 00:08</div>');let to;
- v.lance=()=>{clearInterval(to);v.classList.remove('joue');v.offsetWidth;v.classList.add('joue');const vid=v.querySelector('video');if(vid){vid.currentTime=0;vid.muted=!G.son;vid.play().catch(()=>{})}else chanson();let s=0;const tc=v.querySelector('#tc');tc.textContent='00:00 / 00:08';to=setInterval(()=>{s++;tc.textContent=`00:0${s} / 00:08`;if(s>=8)clearInterval(to)},window.__rapide?30:1000)};return v}
+ v.lance=()=>{clearInterval(to);v.classList.remove('joue');v.offsetWidth;v.classList.add('joue');const vid=v.querySelector('video');if(vid){vid.currentTime=0;vid.muted=!G.son;vid.play().catch(()=>{})}else chanson();let s=0;const tc=v.querySelector('#tc');tc.textContent='00:00 / 00:08';to=setInterval(()=>{s++;tc.textContent=`00:0${s} / 00:08`;if(s>=8)clearInterval(to)},window.__rapide?30:1000)};secoursVideo(v,()=>{if(v.dataset.lance)chanson()});const l0=v.lance;v.lance=()=>{v.dataset.lance=1;l0()};return v}
 function feuille(sur,titre,recit){const f=el('div','feuille');f.innerHTML=`<div><div class="sur">${sur}</div><h2>${titre}</h2></div>`+(recit?`<p class="recitp">${recit}</p>`:'');return f}
 function vuVideo(){const f=feuille('Album partagé « Anniv d’Ayaan »','Vidéo ajoutée par KN-01','Huit secondes, filmées presque au ras du sol. Monte le son : quelque chose se joue tout à la fin.');const v=blocVideo();f.append(v);
  const a=el('div','actions');let vu=false;const c=bouton('Continuer',()=>{ferme();suivant()});c.disabled=true;
@@ -223,7 +227,7 @@ const CARTES={
 };
 function decorBaiser(){$('#cast').innerHTML='';actifs={g:null,d:null};const o=el('div','baiser');
  const v=el('div','video joue',calques('baiser'));const p=el('p','','La musique s’est arrêtée. Il n’est plus resté que la pluie.');o.append(v,p);$('#app').append(o);
- const vid=v.querySelector('video');if(vid){vid.muted=!G.son;vid.play().catch(()=>{})}
+ secoursVideo(v);const vid=v.querySelector('video');if(vid){vid.muted=!G.son;vid.play().catch(()=>{})}
  rainV=.5;volPluie();chanson();
  const ph=["Kinnat a posé sa main sur la joue de Rayn, avec la prudence de quelqu’un qui touche enfin une chose qu’il s’est interdite pendant des mois.","Et il l’a embrassé."];let i=0;o.dataset.baiser=1;
  o.onclick=e=>{e.stopPropagation();if(i<ph.length){p.textContent=ph[i++];if(i===2)p.classList.add('fort')}else{o.remove();suivant()}}}
@@ -239,7 +243,7 @@ function videosFin(suite){const v=T.fin?.video;const L=(Array.isArray(v)?v:[v]).
  vid.addEventListener('ended',lance);vid.addEventListener('error',lance);
  o.querySelector('.vfin-passer').onclick=e=>{e.stopPropagation();vid.pause();lance()};lance()}
 function ecranFin(){videosFin(ecranFinal)}
-function ecranFinal(){const h=G.hints,m=h===0?'Aucun indice demandé. Sarawin l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
+function ecranFinal(){if(lectDebloquer())setTimeout(()=>toast('Piste bonus débloquée','Une chanson secrète t’attend dans la playlist.'),1200);const h=G.hints,m=h===0?'Aucun indice demandé. Sarawin l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
  videCast();$('#dlg').hidden=true;const z=$('#fin');z.hidden=false;z.innerHTML=`<p class="sur" style="color:var(--rose)">Affaire classée</p><h2>Tu le savais.</h2><p>${m}</p>`;const b=bouton('Rejouer l’enquête',()=>demande('Recommencer l’enquête depuis le début ?',reset));z.append(b);son('victoire');sauve()}
 
 /* --- Carnet --- */

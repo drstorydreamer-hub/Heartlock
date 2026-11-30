@@ -149,7 +149,12 @@ window.THEME = {
      Par défaut, chaque scène est faite de quatre calques de même taille (16:9) :
      le fond, la silhouette de gauche, celle de droite, et la main posée sur la joue.
      Les deux silhouettes glissent l'une vers l'autre, puis la main apparaît.
-     Tu peux aussi remplacer la scène par une vraie vidéo : indique un fichier .mp4 dans « fichier ». */
+     Tu peux aussi remplacer chaque scène par une vraie vidéo : indique un fichier .mp4 dans « fichier ».
+     Les deux scènes sont indépendantes :
+       nuit   = la vidéo de KN-01, au début de l'enquête (et dans le carnet) ;
+       baiser = la scène du baiser, au moment de la révélation.
+     Tant que le fichier indiqué n'existe pas, le jeu affiche les calques dessinés à la place.
+     Mettre null dans « fichier » : toujours les calques. */
   video: {
     nuit: {
       fichier: 'theme/video/BaiserVole.mp4',
@@ -159,7 +164,7 @@ window.THEME = {
       main:   'theme/video/nuit-main.svg'
     },
     baiser: {
-      fichier: 'theme/video/BaiserVole.mp4',
+      fichier: 'theme/video/revelation.mp4',   // dépose ta vidéo de la révélation sous ce nom
       fond:   'theme/video/baiser-fond.svg',
       gauche: 'theme/video/baiser-gauche.svg',
       droite: 'theme/video/baiser-droite.svg',
@@ -187,7 +192,12 @@ window.THEME = {
     volume: 0.85,
     titres: {
       // 8: 'Ma chanson préférée',
-    }
+    },
+
+    // Pistes secrètes : absentes du lecteur (impossible de les voir ou de les lire)
+    // tant que le jeu n'a pas été terminé une fois. Elles se débloquent à l'écran final
+    // et le restent ensuite dans ce navigateur. [] = aucune piste secrète.
+    pistesSecretes: [8]
   },
 
   /* ---------- Musique et sons ----------

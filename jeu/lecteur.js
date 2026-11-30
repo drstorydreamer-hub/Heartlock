@@ -4,13 +4,20 @@
    Les sept premières correspondent aux titres de l'énigme 1 (PLAYLIST dans histoire.js).
    Toute piste supplémentaire (piste-08.mp3, piste-09.mp3…) est détectée toute seule. */
 const LECT={pistes:[],i:0,a:null,pret:false,vol:1};
-function lectCfg(){const P=(window.THEME||{}).playlist||{};return{fichiers:P.fichiers||null,dossier:P.dossier??'theme/musique/playlist/',prefixe:P.prefixe??'piste-',extension:P.extension??'.mp3',volume:P.volume??.85,titres:P.titres||{},max:P.maximum??60}}
+function lectCfg(){const P=(window.THEME||{}).playlist||{};return{secretes:(P.pistesSecretes||[]).map(Number),fichiers:P.fichiers||null,dossier:P.dossier??'theme/musique/playlist/',prefixe:P.prefixe??'piste-',extension:P.extension??'.mp3',volume:P.volume??.85,titres:P.titres||{},max:P.maximum??60}}
 const deux=n=>String(n).padStart(2,'0');
 const mmss=s=>!isFinite(s)||s<0?'–:––':Math.floor(s/60)+':'+deux(Math.floor(s%60));
 function lectSrc(n){const c=lectCfg();if(c.fichiers)return c.fichiers[n-1]||null;return c.dossier+c.prefixe+deux(n)+c.extension}
 const lectNom=n=>{const c=lectCfg();return c.prefixe+deux(n)+c.extension}
 function lectSonde(src){if(!src)return Promise.resolve(null);return new Promise(ok=>{const a=new Audio();let fini=false;const f=v=>{if(fini)return;fini=true;a.removeAttribute('src');ok(v)};
  a.preload='metadata';a.onloadedmetadata=()=>f(a.duration);a.onerror=()=>f(null);setTimeout(()=>f(undefined),8000);a.src=src})}
+/* Pistes secrètes (playlist.pistesSecretes dans theme.js) : invisibles et impossibles à lire tant que le jeu n'est pas terminé une fois. */
+const CLE_FIN='heartlock-jeu-termine';
+function lectFini(){if(LECT.fin)return true;try{return localStorage.getItem(CLE_FIN)==='1'}catch(e){return false}}
+const lectVisible=n=>lectFini()||!lectCfg().secretes.includes(n);
+function lectDebloquer(){const deja=lectFini();LECT.fin=true;try{localStorage.setItem(CLE_FIN,'1')}catch(e){}
+ if(LECT.cachees&&LECT.cachees.length){const cour=LECT.pistes[LECT.i];LECT.pistes.push(...LECT.cachees);LECT.cachees=[];LECT.pistes.sort((a,b)=>a.n-b.n);if(cour)LECT.i=LECT.pistes.indexOf(cour);lectRendu()}
+ return !deja&&lectCfg().secretes.length>0}
 async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();LECT.vol=c.volume;
  LECT.pistes=PLAYLIST.map((p,k)=>({n:k+1,titre:p[0],par:p[2],src:lectSrc(k+1),duree:undefined,ok:null}));
  LECT.a=new Audio();LECT.a.preload='auto';
@@ -20,6 +27,7 @@ async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();L
  await Promise.all(LECT.pistes.map(async p=>{const d=await lectSonde(p.src);p.ok=d!==null;p.duree=d||undefined}));
  for(let n=LECT.pistes.length+1;n<=(c.fichiers?c.fichiers.length:c.max);n++){const src=lectSrc(n);const d=await lectSonde(src);if(d===null||d===undefined)break;
   LECT.pistes.push({n,titre:c.titres[n]||c.titres[deux(n)]||'Piste '+n,par:'',src,duree:d,ok:true})}
+ LECT.cachees=LECT.pistes.filter(p=>!lectVisible(p.n));LECT.pistes=LECT.pistes.filter(p=>lectVisible(p.n));
  lectRendu()}
 const lectJoue=()=>!!(LECT.a&&!LECT.a.paused&&!LECT.a.ended);
 function lectVolume(){if(LECT.a)LECT.a.volume=Math.min(1,LECT.vol*(typeof VOL!=='undefined'?VOL.general:1))}

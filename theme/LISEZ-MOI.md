@@ -87,6 +87,20 @@ Pour mettre tes chansons, **dépose les fichiers dans `musique/playlist/`** avec
 - Pendant que la playlist joue, la musique de fond du jeu se met en pause. Elle reprend quand tu arrêtes la playlist.
 - Les titres et les noms « Ajouté par » des sept premières chansons viennent de l'histoire (énigme 1) : ils ne changent pas avec les fichiers.
 
+## Piste secrète de la playlist
+
+`piste-08.mp3` est une piste bonus : elle n'apparaît pas dans le lecteur, et on ne peut pas la lire, tant que le jeu n'a pas été terminé. Elle se débloque à l'écran final (un message le signale), puis reste disponible dans ce navigateur, même si on rejoue.
+
+Les pistes secrètes se règlent dans `theme.js` : `playlist.pistesSecretes: [8]`. Pour en cacher plusieurs : `[8, 9]`. Pour n'en cacher aucune : `[]`.
+
+## Deux vidéos différentes
+
+Dans `theme.js`, rubrique « Vidéo », chaque scène a son propre fichier :
+- `nuit.fichier` : la vidéo de KN-01, au début de l'enquête (`video/BaiserVole.mp4`) ;
+- `baiser.fichier` : la scène de la révélation (`video/revelation.mp4`).
+
+Dépose ta vidéo de la révélation sous le nom `video/revelation.mp4`. Tant qu'elle n'y est pas, le jeu affiche les calques dessinés à la place.
+
 ## Revenir aux images et sons d'origine
 
 Ils sont dessinés et composés par du code. Pour les régénérer :
