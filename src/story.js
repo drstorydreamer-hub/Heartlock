@@ -41,9 +41,9 @@ const S=[
  d('ayaan','n',"Écoute bien. On entend la fin d’une chanson, puis plus rien."),
  n("Ayaan repasse la vidéo pour la quarante-troisième fois. Il t’envoie l’historique de sa playlist et son message de 23 h 12. Personne n’a touché à l’enceinte : il aurait fallu survivre à Ayaan."),
  {puzzle:'p1'},
- {ans:'quand',v:'23 h 46'},
- {clue:{id:'heure',t:'23 h 46',x:'Le baiser a eu lieu juste après la dernière note de « Sous mon parapluie ». Cette chanson a été ajoutée par un utilisateur masqué.'}},
- d('ayaan','h',"23 h 46 ! À ce moment-là, j’offrais au balcon une performance vocale historique."),
+ {ans:'quand',v:'23 h 21'},
+ {clue:{id:'heure',t:'23 h 21',x:'Le baiser a eu lieu juste après la dernière note de « Sous mon parapluie ». Cette chanson a été ajoutée par un utilisateur masqué.'}},
+ d('ayaan','h',"23 h 21 ! À ce moment-là, j’offrais au balcon une performance vocale historique."),
  d('vega','a',"Historique comme une catastrophe."),
  d('rayn','n',"Qui a mis « Bruit du riz qui cuit » ?"),
  d('kinnat','a',"C’est toi. Ton prénom est dans la colonne."),
@@ -71,7 +71,7 @@ const S=[
  /* ---- 3 ---- */
  {bg:'salon',jour:1,rain:0},
  {ch:'Six alibis pour une seule vérité',sur:'Énigme 3'},
- n("Tu réunis tout le monde dans le salon. Ayaan a fait asseoir ses suspects en ligne, sous une lampe, pour l’ambiance. Chacun doit dire où il se trouvait à 23 h 46."),
+ n("Tu réunis tout le monde dans le salon. Ayaan a fait asseoir ses suspects en ligne, sous une lampe, pour l’ambiance. Chacun doit dire où il se trouvait à 23 h 21."),
  {puzzle:'p3'},
  {strike:['ayaan','vega'],x:'La vidéo du balcon et Mme Somchai les innocentent.'},
  {clue:{id:'balcon',t:'Balcon de 23 h 41 à 23 h 52',x:'Ayaan et Vega sont filmés en continu, et la voisine les a entendus. Ils sont innocents.'}},
@@ -154,7 +154,7 @@ const S=[
  n("Et depuis trois jours, il y avait aussi une lettre sur le bureau de Rayn : un contrat de six mois à Chiang Mai, à commencer en janvier."),
 
  {bg:'cuisine',rain:.2},
- {ch:'23 h 46',sur:'La nuit de l’anniversaire'},
+ {ch:'23 h 21',sur:'La nuit de l’anniversaire'},
  n("Rayn est parti frotter la tache de sauce. En passant chercher du savon dans la cuisine, que Kinnat venait de quitter pour aller compter les assiettes, il s’est arrêté devant le frigo."),
  n("Il avait lu ces post-its cent fois. Mais ce soir-là, Kinnat venait d’ajouter le septième à la colonne, et le regard de Rayn a glissé sur les premières lettres."),
  n("J. E. T. A. I. M. E."),
@@ -216,7 +216,7 @@ const S=[
  {fin:1}
 ];
 
-const BILAN=[["Rayn arrive sec, sans parapluie","Il avait le parapluie gris de Kinnat dans son sac"],["Kinnat éternue toute la soirée","Il côtoie un chaton, alors qu’il y est allergique"],["La chanson 7 ajoutée en secret","« Sous mon parapluie » est le seul titre choisi par Kinnat, pour Rayn"],["Le baiser à 23 h 46","Il permet de vérifier tous les alibis"],["Le mot chiffré","Il fixe le rendez-vous dans l’escalier C, relié à la cuisine"],["La vidéo du balcon et Mme Somchai","Ayaan et Vega sont innocents"],["Le riz brûlé","Kinnat a quitté sa cuisine"],["Le ticket et le selfie","Sarawin et Tinn sont innocents"],["Les sept post-its","Ils disent JE T’AIME"],["Le gâteau vert","Ce n’était qu’une fausse piste, très sucrée"]];
+const BILAN=[["Rayn arrive sec, sans parapluie","Il avait le parapluie gris de Kinnat dans son sac"],["Kinnat éternue toute la soirée","Il côtoie un chaton, alors qu’il y est allergique"],["La chanson 7 ajoutée en secret","« Sous mon parapluie » est le seul titre choisi par Kinnat, pour Rayn"],["Le baiser à 23 h 21","Il permet de vérifier tous les alibis"],["Le mot chiffré","Il fixe le rendez-vous dans l’escalier C, relié à la cuisine"],["La vidéo du balcon et Mme Somchai","Ayaan et Vega sont innocents"],["Le riz brûlé","Kinnat a quitté sa cuisine"],["Le ticket et le selfie","Sarawin et Tinn sont innocents"],["Les sept post-its","Ils disent JE T’AIME"],["Le gâteau vert","Ce n’était qu’une fausse piste, très sucrée"]];
 const PLAYLIST=[["Minuit à Silom","5 min 30","Ayaan"],["Mon ex est mon voisin","6 min 15","Tinn"],["Bruit du riz qui cuit (version longue)","1 min 00","Rayn"],["Drame sur Sukhumvit","7 min 00","Vega"],["Je ne te regarde pas (je te regarde)","5 min 10","Sarawin"],["Tuk-tuk de mon cœur","5 min 20","Ayaan"],["Sous mon parapluie","3 min 45","Utilisateur masqué"]];
 const POSTITS=["Jamais de chaussures sur le canapé.","Encore une tasse dans l’évier. Je compte.","Tes chaussettes ne sont pas une décoration.","Arrête de chanter à 7 h. (Ou apprends la chanson en entier.)","Interdiction de toucher à mon riz. (Je t’en ai laissé une part, à gauche.)","Mange autre chose que des chips. Il y a de la soupe au frigo.","Erreur de ta part : tu as encore oublié ton parapluie. Le mien, le gris, est dans ton sac."];
 const ALIBIS={ayaan:["J’étais sur le balcon et je chantais. Vega me filmait.",['video','voisine'],'c',"Confirmé. Ayaan est à l’image de 23 h 41 à 23 h 52."],

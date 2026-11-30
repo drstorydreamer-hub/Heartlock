@@ -4,7 +4,7 @@
 
 ## ▶ [Jouer à la démo](https://drstorydreamer-hub.github.io/Heartlock/)
 
-### Premier dossier : Qui a embrassé qui ? L'affaire de l'escalier C
+### Premier dossier : Heartlock L'affaire de l'escalier C
 
 Un petit jeu narratif romantique, entièrement en français, jouable directement dans le navigateur, sur ordinateur comme sur téléphone.
 

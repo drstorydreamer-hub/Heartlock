@@ -39,12 +39,12 @@ for (const [nom, [k, o]] of Object.entries(DECORS)) out.push(ecrire(`decors/${no
 
 // 3. Fouilles : l'image seule, sans les zones cliquables (elles sont définies dans theme.js)
 const sansZones = s => s.replace(/<rect class="halo"[^>]*\/>/g, '').replace(/<g class="spot"[^>]*>/g, '<g>');
-out.push(ecrire('fouilles/impermeable.svg', sansZones(A.SC_MANTEAU())));
-out.push(ecrire('fouilles/escalier.svg', sansZones(A.SC_MARCHES())));
+out.push(ecrire('fouilles/impermeable.jpg', sansZones(A.SC_MANTEAU())));
+out.push(ecrire('fouilles/escalier.png', sansZones(A.SC_MARCHES())));
 
 // 4. Illustrations des cartes
 out.push(ecrire('illustrations/chaton.jpg', A.SC_CHATON()));
-out.push(ecrire('illustrations/carnet-ayaan.svg', A.SC_CARNET()));
+out.push(ecrire('illustrations/carnet-ayaan.jpg', A.SC_CARNET()));
 
 // 5. Vidéo de KN-01 (nuit) et scène du baiser : un fond + trois calques animés
 const sil0 = A.silhouettes();

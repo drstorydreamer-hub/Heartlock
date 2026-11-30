@@ -112,7 +112,7 @@ window.THEME = {
      Si tu changes l'image, ajuste les zones pour qu'elles tombent sur les poches et les objets. */
   fouilles: {
     manteau: {
-      image: 'theme/fouilles/impermeable.svg',
+      image: 'theme/fouilles/impermeable.jpg',
       zones: {
         gauche:    { x: 26.5,  y: 57.5,  l: 20.75, h: 26.1 },
         droite:    { x: 52.75, y: 57.5,  l: 20.75, h: 26.1 },
@@ -120,11 +120,11 @@ window.THEME = {
       }
     },
     marches: {
-      image: 'theme/fouilles/escalier.svg',
+      image: 'theme/fouilles/escalier.png',
       zones: {
-        seau:    { x: 6.25,  y: 75.8, l: 13.25, h: 21.2 },
-        carton:  { x: 75,    y: 71.9, l: 19.25, h: 23.5 },
-        gamelle: { x: 41.25, y: 86.9, l: 17.5,  h: 10.8 }
+        seau:    { x: 44,  y: 72, l: 13.25, h: 18.2 },
+        carton:  { x: 23,    y: 71.9, l: 19.25, h: 23.5 },
+        gamelle: { x: 65, y: 75.9, l: 9.5,  h: 5.8 }
       }
     }
   },
@@ -132,7 +132,7 @@ window.THEME = {
   /* ---------- Illustrations des cartes de la révélation ---------- */
   illustrations: {
     chaton: 'theme/illustrations/chaton.jpg',       // la photo de Khao Niao
-    carnet: 'theme/illustrations/carnet-ayaan.svg'  // la page des paris d'Ayaan
+    carnet: 'theme/illustrations/carnet-ayaan.jpg'  // la page des paris d'Ayaan
   },
 
   /* ---------- Vidéo de KN-01 et scène du baiser ----------
