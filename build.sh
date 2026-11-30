@@ -24,8 +24,8 @@ corps(){
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Enquête romantique jouable : six amis à Bangkok, une vidéo de huit secondes, cinq énigmes et une révélation sous la pluie.">
-<title>Qui a embrassé qui ? L’affaire de l’escalier C</title>
-<meta property="og:title" content="Qui a embrassé qui ? L’affaire de l’escalier C">
+<title>Heartlock - L’affaire de l’escalier C</title>
+<meta property="og:title" content="Heartlock - L’affaire de l’escalier C">
 <meta property="og:description" content="Un escape game romantique BL, entièrement en français, jouable dans le navigateur.">
 <meta property="og:image" content="https://drstorydreamer-hub.github.io/Heartlock/assets/love-escape.jpg">
 <meta name="twitter:card" content="summary_large_image">

@@ -5,12 +5,12 @@
 /* Les six personnages : prénom et petite fiche du carnet.
    Leurs images et leur couleur se règlent dans theme/theme.js. */
 const PERS={
- kinnat:{nom:'Lee Kinnat',info:'Stagiaire avocat, maniaque, sarcastique.'},
- rayn:{nom:'Rayn Nathapoon',info:'Solaire, bavard, gaffeur. Oublie toujours son parapluie.'},
- vega:{nom:'Vega Jones',info:'Ténébreux. Parle de sa vie comme d’une tragédie.'},
- ayaan:{nom:'Ayaan Jaal',info:'La star de la fête. Possède un micro-jouet et s’en sert.'},
- sarawin:{nom:'Kyle Sarawin',info:'Guitariste. Trois mots par heure, un sourcil.'},
- tinn:{nom:'Tinn Ming',info:'Nerveux, adorable, incapable de mentir.'}
+ kinnat:{nom:'Lee Kin Natran',info:'Stagiaire avocat, maniaque, sarcastique.'},
+ rayn:{nom:'Rayn Natpoon',info:'Solaire, bavard, gaffeur. Oublie toujours son parapluie.'},
+ vega:{nom:'Vega Edward Jones',info:'Ténébreux. Parle de sa vie comme d’une tragédie.'},
+ ayaan:{nom:'Ayaan Ravi Jaal',info:'La star de la fête. Possède un micro-jouet et s’en sert.'},
+ sarawin:{nom:'Kyle Saraawin',info:'Guitariste. Trois mots par heure, un sourcil.'},
+ tinn:{nom:'Tinn Qiu Ming',info:'Nerveux, adorable, incapable de mentir.'}
 };
 
 const n=t=>({n:t}), d=(s,e,t)=>({s,e,t});
@@ -19,7 +19,7 @@ const S=[
  {ch:'La soirée',sur:'Samedi soir',p:'Résidence des Frangipaniers, Bangkok'},
  n("Samedi soir, il pleut sur Bangkok comme si le ciel avait une rupture à digérer."),
  n("Dans l’appartement que Kinnat et Rayn partagent à la Résidence des Frangipaniers, six garçons fêtent les 25 ans d’Ayaan."),
- d('ayaan','h',"Dress code imposé par l’homme du jour : le sweat noir à capuche du Club des Six. Vous êtes tous habillés pareil. C’est cinématographique."),
+ d('ayaan','h',"Pour l'occasion j'ai sorti mon sweat noir à capuche du Club des Six. Histoire d'être le plus cinématographique!"),
  n("Rayn arrive le dernier, sec comme un biscuit, alors qu’il n’a jamais possédé un parapluie de sa vie."),
  d('kinnat','a',"Tu as encore mis tes chaussures sur le canapé."),
  d('rayn','h',"Je t’ai manqué aussi."),
@@ -55,9 +55,9 @@ const S=[
  d('ayaan','n',"Écoute bien. On entend la fin d’une chanson, puis plus rien."),
  n("Ayaan repasse la vidéo pour la quarante-troisième fois. Il t’envoie l’historique de sa playlist et son message de 23 h 12. Personne n’a touché à l’enceinte : il aurait fallu survivre à Ayaan."),
  {puzzle:'p1'},
- {ans:'quand',v:'23 h 46'},
- {clue:{id:'heure',t:'23 h 46',x:'Le baiser a eu lieu juste après la dernière note de « Sous mon parapluie ». Cette chanson a été ajoutée par un utilisateur masqué.'}},
- d('ayaan','h',"23 h 46 ! À ce moment-là, j’offrais au balcon une performance vocale historique."),
+ {ans:'quand',v:'23 h 21'},
+ {clue:{id:'heure',t:'23 h 21',x:'Le baiser a eu lieu juste après la dernière note de « Je te regarde ».'}},
+ d('ayaan','h',"23 h 21 ! À ce moment-là, j’offrais au balcon une performance vocale historique."),
  d('vega','a',"Historique comme une catastrophe."),
  d('rayn','n',"Qui a mis « Bruit du riz qui cuit » ?"),
  d('kinnat','a',"C’est toi. Ton prénom est dans la colonne."),
@@ -85,7 +85,7 @@ const S=[
  /* ---- 3 ---- */
  {bg:'salon',jour:1,rain:0},
  {ch:'Six alibis pour une seule vérité',sur:'Énigme 3'},
- n("Tu réunis tout le monde dans le salon. Ayaan a fait asseoir ses suspects en ligne, sous une lampe, pour l’ambiance. Chacun doit dire où il se trouvait à 23 h 46."),
+ n("Tu réunis tout le monde dans le salon. Ayaan a fait asseoir ses suspects en ligne, sous une lampe, pour l’ambiance. Chacun doit dire où il se trouvait à 23 h 21."),
  {puzzle:'p3'},
  {strike:['ayaan','vega'],x:'La vidéo du balcon et Mme Somchai les innocentent.'},
  {clue:{id:'balcon',t:'Balcon de 23 h 41 à 23 h 52',x:'Ayaan et Vega sont filmés en continu, et la voisine les a entendus. Ils sont innocents.'}},
@@ -168,7 +168,7 @@ const S=[
  n("Et depuis trois jours, il y avait aussi une lettre sur le bureau de Rayn : un contrat de six mois à Chiang Mai, à commencer en janvier."),
 
  {bg:'cuisine',rain:.2},
- {ch:'23 h 46',sur:'La nuit de l’anniversaire'},
+ {ch:'23 h 21',sur:'La nuit de l’anniversaire'},
  n("Rayn est parti frotter la tache de sauce. En passant chercher du savon dans la cuisine, que Kinnat venait de quitter pour aller compter les assiettes, il s’est arrêté devant le frigo."),
  n("Il avait lu ces post-its cent fois. Mais ce soir-là, Kinnat venait d’ajouter le septième à la colonne, et le regard de Rayn a glissé sur les premières lettres."),
  n("J. E. T. A. I. M. E."),
@@ -230,8 +230,8 @@ const S=[
  {fin:1}
 ];
 
-const BILAN=[["Rayn arrive sec, sans parapluie","Il avait le parapluie gris de Kinnat dans son sac"],["Kinnat éternue toute la soirée","Il côtoie un chaton, alors qu’il y est allergique"],["La chanson 7 ajoutée en secret","« Sous mon parapluie » est le seul titre choisi par Kinnat, pour Rayn"],["Le baiser à 23 h 46","Il permet de vérifier tous les alibis"],["Le mot chiffré","Il fixe le rendez-vous dans l’escalier C, relié à la cuisine"],["La vidéo du balcon et Mme Somchai","Ayaan et Vega sont innocents"],["Le riz brûlé","Kinnat a quitté sa cuisine"],["Le ticket et le selfie","Sarawin et Tinn sont innocents"],["Les sept post-its","Ils disent JE T’AIME"],["Le gâteau vert","Ce n’était qu’une fausse piste, très sucrée"]];
-const PLAYLIST=[["Daydreaming","5 min 30","Ayaan"],["Take this moment","6 min 15","Tinn"],["Je te regarde","1 min 00","Rayn"],[" Bangkok (E)","7 min 00","Vega"],["Tuk tuk love (BL version)(E)","5 min 10","Sarawin"],["Tuk tuk love (GL version)(E)","5 min 20","Ayaan"],["Missing you","3 min 45","Cathy"]];
+const BILAN=[["Rayn arrive sec, sans parapluie","Il avait le parapluie gris de Kinnat dans son sac"],["Kinnat éternue toute la soirée","Il côtoie un chaton, alors qu’il y est allergique"],["La chanson 7 ajoutée en secret","« Sous mon parapluie » est le seul titre choisi par Kinnat, pour Rayn"],["Le baiser à 23 h 21","Il permet de vérifier tous les alibis"],["Le mot chiffré","Il fixe le rendez-vous dans l’escalier C, relié à la cuisine"],["La vidéo du balcon et Mme Somchai","Ayaan et Vega sont innocents"],["Le riz brûlé","Kinnat a quitté sa cuisine"],["Le ticket et le selfie","Sarawin et Tinn sont innocents"],["Les sept post-its","Ils disent JE T’AIME"],["Le gâteau vert","Ce n’était qu’une fausse piste, très sucrée"]];
+const PLAYLIST=[["Daydreaming","3 min 46","Ayaan"],["Take this moment","3 min 16","Tinn"],["Je te regarde","3 min 06","Rayn"],[" Bangkok (E)","4 min 42","Vega"],["Tuk tuk love (BL version)(E)","2 min 49","Sarawin"],["Tuk tuk love (GL version)(E)","3 min 02","Ayaan"],["Missing you","3 min 48","Cathy"]];
 const POSTITS=["Jettes pas de capotes dans les recyclables !","Et Merci de fermer la porte...pour le bruit","Tes boxeurs puent et sont de petite taille","Arrête de sortir à poil de la douche ! ","Interdiction de toucher à mon riz. (Je t’en ai laissé une part, à gauche.)","Mange autre chose que des chips. Il y a des légumes au frigo.","Enfoiré : tu as encore piqué mon parapluie Manges tes morts. Le mien, le gris, est dans ton sac."];
 const ALIBIS={ayaan:["J’étais sur le balcon et je chantais. Vega me filmait.",['video','voisine'],'c',"Confirmé. Ayaan est à l’image de 23 h 41 à 23 h 52."],
  vega:["J’étais sur le balcon, témoin impuissant de cette tragédie.",['video','voisine'],'c',"Confirmé. Son reflet est dans la vitre, et la voisine l’a entendu supplier."],

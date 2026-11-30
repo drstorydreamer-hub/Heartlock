@@ -144,9 +144,9 @@ const PUZ={
   C.onclick=e=>{const a=e.target.dataset?.a;if(!a)return;if(a==='h')h=h===23?0:23;else m=(m+ +a+60)%60;C.querySelector('#oh').textContent=String(h).padStart(2,'0');C.querySelector('#om').textContent=String(m).padStart(2,'0')};f.append(C);
   const a=el('div','actions');const ind=aide(f,["Le baiser arrive juste après la toute dernière note. Il te faut donc la durée totale de la playlist.","Additionne d’abord les minutes, puis les secondes. Les secondes font plusieurs minutes de plus.","32 minutes + 120 secondes. Ajoute ce total à 23 h 12."]);
   const dit=retour(f);a.append(bouton('Vérifier l’heure',()=>{const v=h*60+m;
-   if(h===23&&m===46)return reussi(f,dit,'23 h 46. La dernière note, puis le silence.',null);
-   if(h===23&&m===44)return dit('Presque. Tu as compté les minutes, pas les secondes.');
-   if(h===23&&m===42)return dit('C’est l’heure où la dernière chanson commence, pas celle où elle finit.');
+   if(h===23&&m===21)return reussi(f,dit,'23 h 21. La dernière note, puis le silence.',null);
+   if(h===23&&m===20)return dit('Presque. Tu as compté les minutes, pas les secondes.');
+   if(h===23&&m===18)return dit('C’est l’heure où la dernière chanson commence, pas celle où elle finit.');
    dit('Ce n’est pas cette heure-là. Le total des sept durées te donnera la réponse.')}),ind);f.append(a);ouvre(f)},
  p2(){const f=feuille('Énigme 2','Le mot dans l’imperméable','Personne ne reconnaît ces chiffres, soi-disant.');
   f.append(el('p','consigne','Chaque nombre cache une lettre et chaque barre sépare deux mots. Déchiffre le message. Coup de pouce : A = 1, B = 2, C = 3…'));
@@ -178,7 +178,7 @@ const PUZ={
   const T=el('div','table-doc');[['Ticket de supérette, Soi 24','1 gâteau pandan, 1 bougie, 2 croque-monsieur. Paiement à 23 h 44.'],['Selfie à la caisse','Daté de 23 h 45 sur le téléphone.'],['Application de cartes','Le magasin est à 12 minutes à pied de la résidence.']].forEach(l=>T.append(el('div','ligne',`<span></span><span><b>${l[0]}</b><small>${l[1]}</small></span><span></span>`)));f.append(T);
   f.append(el('p','consigne','Le selfie prouve qu’ils étaient encore en caisse à 23 h 45. À quelle heure, au plus tôt, ont-ils pu revenir ?'));
   const P=el('div','preuves');const ind=aide(f,["Pars de l’heure la plus tardive où on les voit au magasin.","23 h 45 + 12 minutes."]);const dit=retour(f);
-  ['23 h 46','23 h 56','23 h 57','00 h 00'].forEach(v=>{const b=el('button','preuve',`<b>${v}</b>`);b.type='button';b.onclick=()=>{v==='23 h 57'?reussi(f,dit,'23 h 57. Onze minutes trop tard pour un baiser.','Sarawin et Tinn sont innocents. Le couple qu’ils semblaient former n’existe pas, du moins pas ce soir-là.'):dit(v==='23 h 56'?'Le selfie est plus tardif que le ticket. Pars de 23 h 45.':'Reprends l’heure du selfie et ajoute le trajet.')};P.append(b)});
+  ['23 h 21','23 h 56','23 h 57','00 h 00'].forEach(v=>{const b=el('button','preuve',`<b>${v}</b>`);b.type='button';b.onclick=()=>{v==='23 h 57'?reussi(f,dit,'23 h 57. Onze minutes trop tard pour un baiser.','Sarawin et Tinn sont innocents. Le couple qu’ils semblaient former n’existe pas, du moins pas ce soir-là.'):dit(v==='23 h 56'?'Le selfie est plus tardif que le ticket. Pars de 23 h 45.':'Reprends l’heure du selfie et ajoute le trajet.')};P.append(b)});
   f.querySelector('.consigne').after(P);const a=el('div','actions');a.append(ind);f.append(a);ouvre(f)},
  p5(){const f=feuille('Énigme 5','Sept avertissements','Ces post-its disent une chose à voix haute et une autre à voix basse.');
   f.append(el('p','consigne','Lis-les de haut en bas, autrement. Touche les lettres qui comptent, ou utilise le clavier. Quel message Kinnat cache-t-il ?'));
@@ -246,7 +246,7 @@ function bascSon(){G.son=!G.son;if(G.son)initSon();else lectPause();volPluie();v
 
 /* --- Écran titre --- */
 function accueil(){const r=charge();decor({bg:'ville',rain:.75});const Tt=$('#titre');Tt.hidden=false;
- Tt.innerHTML=`<div class="tcol"><div class="tampon">Dossier ouvert, heure du baiser inconnue</div><h1>Qui a embrassé <em>qui ?</em></h1><p class="st">L’affaire de l’escalier C</p>
+ Tt.innerHTML=`<div class="tcol"><div class="tampon">Dossier ouvert, heure du baiser inconnue</div><h1>Heartlock</h1><p class="st">L’affaire de l’escalier C</p>
  <p class="res">Six amis, une soirée d’anniversaire à Bangkok, et une vidéo de huit secondes que personne n’aurait dû voir. Tout le monde ment. Toi seul·e peux démêler l’affaire.</p>
  <div class="rangee" id="tb"></div><p class="meta">Enquête narrative · 5 énigmes · 20 à 30 minutes · Mets le son si tu peux</p></div>`;
  const b=$('#tb');const go=(sv)=>{Tt.hidden=true;initSon();ac&&ac.resume();if(sv){G=sv;majQ();$('#hud').hidden=!S.slice(0,G.i).some(s=>s.hud);const prev=[...S.slice(0,G.i+1)].reverse().find(s=>s.bg);if(prev)decor(prev);majSon();joue()}else{const so=G.son;G=neuf();G.son=so;majQ();joue()}};

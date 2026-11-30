@@ -34,7 +34,7 @@ const theme = integrer(ctx.window.THEME);
 const css = lire('theme/couleurs.css') + '\n' + lire('theme/style.css');
 const corps = `<style>${css}</style>\n<div id="app"></div>\n<script>window.THEME=${JSON.stringify(theme)};</script>\n<script>${lire('jeu/histoire.js')}</script>\n<script>${lire('jeu/lecteur.js')}</script>\n<script>${lire('jeu/moteur.js')}</script>\n`;
 const fragment = process.argv.includes('--fragment');
-const titre = 'Qui a embrassé qui ?';
+const titre = 'Heartlock';
 const html = fragment
   ? `<title>${titre}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<style>[hidden]{display:none!important}</style>\n${corps}`
   : lire('index.html').replace(/<link rel="stylesheet" href="theme\/[^"]+">\n?/g, '').replace(/<script src="[^"]+"><\/script>\n?/g, '').replace('<div id="app"></div>', corps);
