@@ -29,14 +29,14 @@ function piste(src,boucle){if(!src||casse.has(src))return null;const a=new Audio
 function initSon(){if(sonPret||!G.son)return;sonPret=true;try{ac=new(window.AudioContext||window.webkitAudioContext)();maitre=ac.createGain();maitre.connect(ac.destination)}catch(e){ac=null}
  pluieA=piste(MU.pluie,true);if(pluieA){pluieA.vol(0);pluieA.a.play().catch(()=>{})}
  musiqueFond(bgCour);volPluie()}
-function volPluie(){if(!pluieA)return;if(!G.son){pluieA.a.pause();return}if(pluieA.a.paused)pluieA.a.play().catch(()=>{});pluieA.vol(VOL.pluie*(.2+rainV*.8))}
+function volPluie(){if(!pluieA)return;if(!G.son||videoSonoreEnCours()){pluieA.a.pause();return}if(pluieA.a.paused)pluieA.a.play().catch(()=>{});pluieA.vol(VOL.pluie*(.2+rainV*.8))}
 function musiqueFond(cle){if(!sonPret)return;const F=MU.fond||{};const base=(cle||'').replace(/(j|o)+$/,'');
  const src=F[cleDecor(cle)]??F[base]??F.defaut??null;
  if(src!==fondSrc){const ancien=fondA;fondSrc=src;fondA=src?piste(src,true):null;
   if(ancien){ancien.vol(0);setTimeout(()=>ancien.a.pause(),900)}
   if(fondA){fondA.vol(0);if(G.son)fondA.a.play().catch(()=>{})}}
  volFond()}
-function volFond(){if(!fondA)return;if(!G.son||lectJoue()){fondA.a.pause();return}if(fondA.a.paused)fondA.a.play().catch(()=>{});fondA.vol(VOL.fond*(baisse>Date.now()?.2:1))}
+function volFond(){if(!fondA)return;if(!G.son||lectJoue()||videoSonoreEnCours()){fondA.a.pause();return}if(fondA.a.paused)fondA.a.play().catch(()=>{});fondA.vol(VOL.fond*(baisse>Date.now()?.2:1))}
 function chanson(){if(!G.son)return;if(lectJoue())lectPause();baisse=Date.now()+8500;volFond();setTimeout(volFond,8600);
  if(MU.chanson&&!casse.has(MU.chanson)){if(chansonA){chansonA.a.pause()}chansonA=piste(MU.chanson,false);if(chansonA){chansonA.vol(VOL.chanson);chansonA.a.currentTime=0;chansonA.a.play().catch(()=>motifSynth(true));return}}
  motifSynth(true)}
@@ -48,6 +48,23 @@ function motifSynth(fin){if(!ac)return;let t=ac.currentTime+.1;[523,659,784,659,
 const SECOURS={bonneReponse:()=>ac&&[659,880,1047].forEach((f,i)=>note(f,ac.currentTime+i*.11,.5,.08)),mauvaiseReponse:()=>ac&&[233,196].forEach((f,i)=>note(f,ac.currentTime+i*.11,.5,.08)),
  message:()=>ac&&note(880,ac.currentTime,.1,.03),fouille:()=>ac&&note(660,ac.currentTime,.25,.05),trait:()=>ac&&note(300,ac.currentTime,.2,.05),victoire:()=>motifSynth(false)};
 const ding=ok=>son(ok?'bonneReponse':'mauvaiseReponse');
+
+/* --- Vidéos avec du son : la musique d'ambiance (fond et pluie) et la playlist se coupent pendant la lecture --- */
+const videosSonores=new Set();
+function videoSonoreEnCours(){for(const v of videosSonores)if(!v.isConnected||v.paused||v.ended)videosSonores.delete(v);return videosSonores.size>0}
+function aDuSon(v){if(v.muted||v.volume===0)return false;
+ if(typeof v.mozHasAudio==='boolean')return v.mozHasAudio;
+ if(v.audioTracks&&typeof v.audioTracks.length==='number')return v.audioTracks.length>0;
+ if(typeof v.webkitAudioDecodedByteCount==='number')return v.webkitAudioDecodedByteCount>0;
+ return true}
+function majAmbiance(){volFond();volPluie()}
+document.addEventListener('playing',e=>{const v=e.target;if(v.tagName!=='VIDEO')return;
+ [150,600,1500].forEach(d=>setTimeout(()=>{if(videosSonores.has(v)||v.paused||!v.isConnected||!aDuSon(v))return;
+  videosSonores.add(v);if(lectJoue())lectPause();if(chansonA)chansonA.a.pause();majAmbiance()},d))},true);
+['pause','ended','emptied','volumechange'].forEach(t=>document.addEventListener(t,e=>{const v=e.target;if(v.tagName!=='VIDEO'||!videosSonores.has(v))return;
+ if(t==='volumechange'&&aDuSon(v)&&!v.paused)return;videosSonores.delete(v);majAmbiance()},true));
+// Une vidéo retirée de l'écran pendant sa lecture ne prévient pas : on vérifie régulièrement.
+setInterval(()=>{if(!videosSonores.size)return;const n=videosSonores.size;videoSonoreEnCours();if(videosSonores.size!==n)majAmbiance()},700);
 
 /* --- Pluie sur canvas --- */
 let rainV=.4,gouttes=[];

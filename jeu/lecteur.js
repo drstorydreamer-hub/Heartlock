@@ -32,7 +32,6 @@ async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();L
 const lectJoue=()=>!!(LECT.a&&!LECT.a.paused&&!LECT.a.ended);
 function lectVolume(){if(LECT.a)LECT.a.volume=Math.min(1,LECT.vol*(typeof VOL!=='undefined'?VOL.general:1))}
 function lectJouer(i){const p=LECT.pistes[i];if(!p)return;if(p.ok===false){lectMessage(`Ajoute le fichier ${lectNom(p.n)} dans ${lectCfg().dossier} pour écouter « ${p.titre} ».`);return}
- if(typeof G!=='undefined'&&!G.son){bascSon()}
  if(LECT.i!==i||!LECT.a.getAttribute('src')){LECT.i=i;LECT.a.src=p.src}
  lectVolume();lectMessage('');if(typeof chansonA!=='undefined'&&chansonA)chansonA.a.pause();
  LECT.a.play().then(()=>{volFond()}).catch(()=>lectMessage('Touche ▶ pour lancer la lecture.'));lectMedia();lectRendu()}
