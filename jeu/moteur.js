@@ -51,16 +51,24 @@ const ding=ok=>son(ok?'bonneReponse':'mauvaiseReponse');
 
 /* --- Vidéos avec du son : la musique d'ambiance (fond et pluie) et la playlist se coupent pendant la lecture --- */
 const videosSonores=new Set();
-function videoSonoreEnCours(){for(const v of videosSonores)if(!v.isConnected||v.paused||v.ended)videosSonores.delete(v);return videosSonores.size>0}
+function videoSonoreEnCours(){for(const v of videosSonores)if(!v.isConnected||v.ended||(v.paused&&!v._attente))videosSonores.delete(v);return videosSonores.size>0}
 function aDuSon(v){if(v.muted||v.volume===0)return false;
  if(typeof v.mozHasAudio==='boolean')return v.mozHasAudio;
  if(v.audioTracks&&typeof v.audioTracks.length==='number')return v.audioTracks.length>0;
  if(typeof v.webkitAudioDecodedByteCount==='number')return v.webkitAudioDecodedByteCount>0;
  return true}
 function majAmbiance(){volFond();volPluie()}
-document.addEventListener('playing',e=>{const v=e.target;if(v.tagName!=='VIDEO')return;
- [150,600,1500].forEach(d=>setTimeout(()=>{if(videosSonores.has(v)||v.paused||!v.isConnected||!aDuSon(v))return;
-  videosSonores.add(v);if(lectJoue())lectPause();if(chansonA)chansonA.a.pause();majAmbiance()},d))},true);
+// Avant de lancer une vidéo du jeu : on coupe tout de suite les autres sons. Sur téléphone (iPhone surtout),
+// un autre son qui démarre en même temps peut couper le son de la vidéo.
+function preparerVideo(v){if(!v||!G.son)return;v._attente=true;videosSonores.add(v);if(lectJoue())lectPause();if(chansonA)chansonA.a.pause();majAmbiance()}
+// Lance une vidéo avec le son ; si le navigateur refuse, elle joue sans le son et un bouton permet de l'activer.
+function jouerVideo(v,box){if(!v)return;preparerVideo(v);v.muted=!G.son;
+ v.play().catch(()=>{v._attente=false;v.muted=true;v.play().catch(()=>{});if(G.son)boutonSonVideo(v,box)})}
+function boutonSonVideo(v,box){if(!box||box.querySelector('.vson'))return;const b=bouton('🔊 Activer le son',()=>{v.muted=false;preparerVideo(v);v.play().catch(()=>{});b.remove()},'btn vson');box.append(b)}
+document.addEventListener('playing',e=>{const v=e.target;if(v.tagName!=='VIDEO')return;v._attente=false;
+ [150,600,1500].forEach(d=>setTimeout(()=>{if(!v.isConnected)return;
+  if(aDuSon(v)&&!v.paused){if(!videosSonores.has(v)){videosSonores.add(v);if(lectJoue())lectPause();if(chansonA)chansonA.a.pause();majAmbiance()}}
+  else if(d===1500&&videosSonores.has(v)){videosSonores.delete(v);majAmbiance()}},d))},true);
 ['pause','ended','emptied','volumechange'].forEach(t=>document.addEventListener(t,e=>{const v=e.target;if(v.tagName!=='VIDEO'||!videosSonores.has(v))return;
  if(t==='volumechange'&&aDuSon(v)&&!v.paused)return;videosSonores.delete(v);majAmbiance()},true));
 // Une vidéo retirée de l'écran pendant sa lecture ne prévient pas : on vérifie régulièrement.
@@ -134,7 +142,7 @@ function secoursVideo(box,onSecours){const vid=box.querySelector('video[data-k]'
 function calquesImages(k){const V=T.video?.[k]||{};
  return imgTag(V.fond)+imgTag(V.gauche,'sil-a')+imgTag(V.droite,'sil-b')+imgTag(V.main,'mainj')}
 function blocVideo(){const v=el('div','video',calques('nuit')+'<div class="osd">KN-01 · 01/01/2000</div><div class="osd b" id="tc">00:00 / 00:08</div>');let to;
- v.lance=()=>{clearInterval(to);v.classList.remove('joue');v.offsetWidth;v.classList.add('joue');const vid=v.querySelector('video');if(vid){vid.currentTime=0;vid.muted=!G.son;vid.play().catch(()=>{})}else chanson();let s=0;const tc=v.querySelector('#tc');tc.textContent='00:00 / 00:08';to=setInterval(()=>{s++;tc.textContent=`00:0${s} / 00:08`;if(s>=8)clearInterval(to)},window.__rapide?30:1000)};secoursVideo(v,()=>{if(v.dataset.lance)chanson()});const l0=v.lance;v.lance=()=>{v.dataset.lance=1;l0()};return v}
+ v.lance=()=>{clearInterval(to);v.classList.remove('joue');v.offsetWidth;v.classList.add('joue');const vid=v.querySelector('video');if(vid){vid.currentTime=0;jouerVideo(vid,v)}else chanson();let s=0;const tc=v.querySelector('#tc');tc.textContent='00:00 / 00:08';to=setInterval(()=>{s++;tc.textContent=`00:0${s} / 00:08`;if(s>=8)clearInterval(to)},window.__rapide?30:1000)};secoursVideo(v,()=>{if(v.dataset.lance)chanson()});const l0=v.lance;v.lance=()=>{v.dataset.lance=1;l0()};return v}
 function feuille(sur,titre,recit){const f=el('div','feuille');f.innerHTML=`<div><div class="sur">${sur}</div><h2>${titre}</h2></div>`+(recit?`<p class="recitp">${recit}</p>`:'');return f}
 function vuVideo(){const f=feuille('Album partagé « Anniv d’Ayaan »','Vidéo ajoutée par KN-01','Huit secondes, filmées presque au ras du sol. Monte le son : quelque chose se joue tout à la fin.');const v=blocVideo();f.append(v);
  const a=el('div','actions');let vu=false;const c=bouton('Continuer',()=>{ferme();suivant()});c.disabled=true;
@@ -244,10 +252,9 @@ const CARTES={
 };
 function decorBaiser(){$('#cast').innerHTML='';actifs={g:null,d:null};const o=el('div','baiser');
  const v=el('div','video joue',calques('baiser'));const p=el('p','','La musique s’est arrêtée. Il n’est plus resté que la pluie.');o.append(v,p);$('#app').append(o);
- secoursVideo(v);const vid=v.querySelector('video');if(vid){vid.muted=!G.son;vid.play().catch(()=>{})}
- rainV=.5;volPluie();chanson();
+ rainV=.5;secoursVideo(v,()=>chanson());const vid=v.querySelector('video');if(vid)jouerVideo(vid,v);else{volPluie();chanson()}
  const ph=["Kinnat a posé sa main sur la joue de Rayn, avec la prudence de quelqu’un qui touche enfin une chose qu’il s’est interdite pendant des mois.","Et il l’a embrassé."];let i=0;o.dataset.baiser=1;
- o.onclick=e=>{e.stopPropagation();if(i<ph.length){p.textContent=ph[i++];if(i===2)p.classList.add('fort')}else{o.remove();suivant()}}}
+ o.onclick=e=>{e.stopPropagation();const vv=v.querySelector('video');if(vv&&G.son&&vv.muted&&!vv.ended){vv.muted=false;preparerVideo(vv);vv.play().catch(()=>{});v.querySelector('.vson')?.remove()}if(i<ph.length){p.textContent=ph[i++];if(i===2)p.classList.add('fort')}else{o.remove();suivant()}}}
 
 /* --- Fin --- */
 /* Vidéo(s) de fin, réglées dans theme.js (fin.video) : jouées l'une après l'autre avant l'écran final */
