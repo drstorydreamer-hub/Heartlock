@@ -16,7 +16,7 @@ const lora = ['/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf',
 // Les scènes : [début, fin] en secondes. Les textes reprennent l'épilogue de l'histoire.
 const SCENES = [
   { de: 0, a: 6, fond: 'theme/decors/escalier.png', pos: 'center 88%', zoom: [1.0, 1.1], ox: [0, 1.5], droite: true, haut: true, sur: 'Épilogue', titre: 'Dimanche soir, escalier C.', txt: 'Khao Niao mange dans sa gamelle bleue. Personne ne se cache plus.' },
-  { de: 5.4, a: 12, fond: 'theme/decors/escalier-orage.png', flou: true, duo: ['theme/personnages/kinnat/emu.png', 'theme/personnages/rayn/rire.png'], titre: 'Kinnat & Rayn', txt: 'Treize billets de train de nuit pour Chiang Mai. Un vendredi sur deux.' },
+  { de: 5.4, a: 12, fond: 'theme/decors/escalier-orage.png', flou: true, duo: ['theme/personnages/kinnat/rire.png', 'theme/personnages/rayn/rire.png'], titre: 'Lee & Rayn', txt: 'Treize billets de train de nuit pour Chiang Mai. Un vendredi sur deux.' },
   { de: 11.4, a: 16.6, fond: 'theme/illustrations/chaton.jpg', flou: true, photo: 'theme/illustrations/chaton.jpg', titre: 'Khao Niao', txt: '600 grammes. Dérogation au règlement obtenue.' },
   { de: 16, a: 21.2, fond: 'theme/illustrations/carnet-ayaan.jpg', pos: 'center 30%', zoom: [1.0, 1.08], ox: [0, 1], droite: true, fort: true, titre: 'Pari gagné', txt: 'Ayaan encaisse ses 500 bahts.' },
   { de: 20.6, a: 26, fond: 'theme/decors/cuisine.png', zoom: [1.0, 1.18], ox: [0, -8], postit: 'Avertissement n°&nbsp;8&nbsp;:<br>Recommence.' },

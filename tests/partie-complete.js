@@ -37,7 +37,7 @@ for(const [nom,vp] of [['pc',{width:1280,height:760}],['tel',{width:390,height:7
    if(st.pz=='p2'){await shot('p2');for(const l of 'LECHATONAFAIMESCALIERC'){await p.keyboard.press(l.toLowerCase());}
      await p.waitForTimeout(100);await shot('p2ok');
      const ok=await p.evaluate(()=>document.querySelector('.fb').className);if(!ok.includes('ok'))errs.push('p2 '+ok);await clickT('Continuer');continue}
-   if(st.pz=='p3'){await shot('p3');const M={ayaan:'La vidéo du balcon',vega:'Le mot de Mme Somchai',kinnat:'L’application du cuiseur à riz',rayn:'Le plan de l’appartement',sarawin:'Les récits de Sarawin et de Tinn',tinn:'Le plan de l’appartement'};
+   if(st.pz=='p3'){await shot('p3');const M={ayaan:'La vidéo du balcon',vega:'Le mot de Mme Somchai',kinnat:'L’application du cuiseur à riz',rayn:'Le plan de l’appartement',sarawin:'Les récits de Kyle et de Tinn',tinn:'Le plan de l’appartement'};
      let i=0;for(const k of Object.keys(M)){await p.locator('.mini').nth(i++).click();await p.locator('.preuve',{hasText:M[k]}).first().click();if(i==3)await shot('p3b')}
      await p.locator('.six[data-id=ayaan]').click();await p.locator('.six[data-id=vega]').click();await shot('p3c');await clickT('Innocenter');await clickT('Continuer');continue}
    if(st.pz=='p4'){await shot('p4');for(const k of 'CEADFB')await p.locator(`.pile [data-m=${k}]`).click();await clickT('Vérifier l’ordre');await shot('p4ok');await clickT('Continuer');continue}

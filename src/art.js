@@ -7,7 +7,7 @@ const PERS={
  rayn:{nom:'Rayn',c:'#f4c430',peau:'#d9a273',ch:'#5a3320',iris:'#4a2a14',info:'Solaire, bavard, gaffeur. Oublie toujours son parapluie.'},
  vega:{nom:'Vega',c:'#c3b4e8',peau:'#e5bb93',ch:'#1b1c33',iris:'#2b2438',info:'Ténébreux. Parle de sa vie comme d’une tragédie.'},
  ayaan:{nom:'Ayaan',c:'#f3a6a2',peau:'#c48a5c',ch:'#20130f',iris:'#2e1a0e',info:'La star de la fête. Possède un micro-jouet et s’en sert.'},
- sarawin:{nom:'Sarawin',c:'#86b86b',peau:'#dcae83',ch:'#10161c',iris:'#201a16',info:'Guitariste. Trois mots par heure, un sourcil.'},
+ sarawin:{nom:'Sarawin',c:'#86b86b',peau:'#dcae83',ch:'#10161c',iris:'#201a16',info:'Sportif. Trois mots par heure, un sourcil.'},
  tinn:{nom:'Tinn',c:'#f2b77a',peau:'#efcba6',ch:'#7a4a2b',iris:'#6a4022',info:'Nerveux, adorable, incapable de mentir.'}
 };
 
@@ -169,7 +169,7 @@ let SC_CHATON=()=>`<svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg"
  <ellipse cx="230" cy="226" rx="66" ry="52" fill="#f7f5ef"/><circle cx="230" cy="142" r="56" fill="#f7f5ef"/><path d="M186 112l4-54 38 32zM274 112q40-28 14-50l-34 24z" fill="#f7f5ef"/><path d="M196 102l3-28 19 17z" fill="#efb5ae"/>
  <circle cx="208" cy="142" r="11" fill="#1d2a33"/><circle cx="252" cy="142" r="11" fill="#1d2a33"/><circle cx="212" cy="138" r="4" fill="#fff"/><circle cx="256" cy="138" r="4" fill="#fff"/>
  <path d="M224 160l6 6 6-6zM230 166q-8 10-16 4M230 166q8 10 16 4" fill="#efb5ae" stroke="#a0756f" stroke-width="2"/><path d="M162 158l-34-6M162 170l-36 6M298 158l34-6M298 170l36 6" stroke="#c3c8c8" stroke-width="2.5"/></svg>`;
-let SC_CARNET=()=>`<svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg"><title>Carnet d’Ayaan</title><rect width="460" height="300" fill="#3a3540"/><g transform="rotate(-3 230 150)"><rect x="60" y="40" width="340" height="220" fill="#7c3b2c"/><rect x="72" y="50" width="316" height="200" fill="#efe5c6"/><path d="M230 50v200" stroke="#c7b98f" stroke-width="3"/><text x="88" y="96" font-size="19" font-family="'Patrick Hand',cursive" fill="#26303a">Paris en cours</text><text x="88" y="136" font-size="17" font-family="'Patrick Hand',cursive" fill="#26303a">Kinnat et Rayn</text><text x="88" y="162" font-size="17" font-family="'Patrick Hand',cursive" fill="#26303a">avant mes 25 ans.</text><text x="88" y="200" font-size="17" font-family="'Patrick Hand',cursive" fill="#a2312a">Mise : 500 bahts.</text></g></svg>`;
+let SC_CARNET=()=>`<svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg"><title>Carnet d’Ayaan</title><rect width="460" height="300" fill="#3a3540"/><g transform="rotate(-3 230 150)"><rect x="60" y="40" width="340" height="220" fill="#7c3b2c"/><rect x="72" y="50" width="316" height="200" fill="#efe5c6"/><path d="M230 50v200" stroke="#c7b98f" stroke-width="3"/><text x="88" y="96" font-size="19" font-family="'Patrick Hand',cursive" fill="#26303a">Paris en cours</text><text x="88" y="136" font-size="17" font-family="'Patrick Hand',cursive" fill="#26303a">Lee et Rayn</text><text x="88" y="162" font-size="17" font-family="'Patrick Hand',cursive" fill="#26303a">avant mes 25 ans.</text><text x="88" y="200" font-size="17" font-family="'Patrick Hand',cursive" fill="#a2312a">Mise : 500 bahts.</text></g></svg>`;
 
 /* ---------- Palette claire : Bangkok au crépuscule, en pastel ---------- */
 const TEINTE={
