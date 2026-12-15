@@ -267,7 +267,7 @@ function videosFin(suite){const v=T.fin?.video;const L=(Array.isArray(v)?v:[v]).
  vid.addEventListener('ended',lance);vid.addEventListener('error',lance);
  o.querySelector('.vfin-passer').onclick=e=>{e.stopPropagation();vid.pause();lance()};lance()}
 function ecranFin(){videosFin(ecranFinal)}
-function ecranFinal(){if(lectDebloquer())setTimeout(()=>toast('Piste bonus débloquée','Une chanson secrète t’attend dans la playlist.'),1200);const h=G.hints,m=h===0?'Aucun indice demandé. Kyle l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
+function ecranFinal(){lectDebloquer().then(nb=>{if(nb)setTimeout(()=>toast(nb>1?'Pistes bonus débloquées':'Piste bonus débloquée',nb>1?nb+' chansons secrètes t’attendent dans la playlist.':'Une chanson secrète t’attend dans la playlist.'),1200)});const h=G.hints,m=h===0?'Aucun indice demandé. Kyle l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
  videCast();$('#dlg').hidden=true;const z=$('#fin');z.hidden=false;z.innerHTML=`<p class="sur" style="color:var(--rose)">Affaire classée</p><h2>Tu le savais.</h2><p>${m}</p>`;const b=bouton('Rejouer l’enquête',()=>demande('Recommencer l’enquête depuis le début ?',reset));z.append(b);son('victoire');sauve()}
 
 /* --- Carnet --- */

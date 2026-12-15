@@ -194,10 +194,16 @@ window.THEME = {
       // 8: 'Ma chanson préférée',
     },
 
-    // Pistes secrètes : absentes du lecteur (impossible de les voir ou de les lire)
-    // tant que le jeu n'a pas été terminé une fois. Elles se débloquent à l'écran final
-    // et le restent ensuite dans ce navigateur. [] = aucune piste secrète.
-    pistesSecretes: [8]
+    // Pistes bonus : dépose-les dans ce dossier, numérotées à la suite de la playlist
+    // (piste-08.mp3, piste-09.mp3…). Elles restent invisibles et impossibles à lire
+    // tant que le jeu n'a pas été terminé une fois, puis se débloquent à l'écran final
+    // et le restent dans ce navigateur. Leur titre se règle dans « titres » ci-dessus.
+    // bonus: null = pas de pistes bonus.
+    bonus: { dossier: 'theme/musique/playlist/bonus/' },
+
+    // Pistes du dossier principal à cacher de la même façon jusqu'à la fin du jeu
+    // (par exemple [8] pour piste-08.mp3 du dossier playlist/). [] = aucune.
+    pistesSecretes: []
   },
 
   /* ---------- Musique et sons ----------

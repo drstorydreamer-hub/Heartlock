@@ -4,7 +4,7 @@
    Les sept premières correspondent aux titres de l'énigme 1 (PLAYLIST dans histoire.js).
    Toute piste supplémentaire (piste-08.mp3, piste-09.mp3…) est détectée toute seule. */
 const LECT={pistes:[],i:0,a:null,pret:false,vol:1};
-function lectCfg(){const P=(window.THEME||{}).playlist||{};return{secretes:(P.pistesSecretes||[]).map(Number),fichiers:P.fichiers||null,dossier:P.dossier??'theme/musique/playlist/',prefixe:P.prefixe??'piste-',extension:P.extension??'.mp3',volume:P.volume??.85,titres:P.titres||{},max:P.maximum??60}}
+function lectCfg(){const P=(window.THEME||{}).playlist||{};return{secretes:(P.pistesSecretes||[]).map(Number),fichiers:P.fichiers||null,dossier:P.dossier??'theme/musique/playlist/',prefixe:P.prefixe??'piste-',extension:P.extension??'.mp3',volume:P.volume??.85,titres:P.titres||{},max:P.maximum??60,bonus:P.bonus===null?null:(P.bonus?.dossier??P.dossier_bonus??'theme/musique/playlist/bonus/')}}
 const deux=n=>String(n).padStart(2,'0');
 const mmss=s=>!isFinite(s)||s<0?'–:––':Math.floor(s/60)+':'+deux(Math.floor(s%60));
 function lectSrc(n){const c=lectCfg();if(c.fichiers)return c.fichiers[n-1]||null;return c.dossier+c.prefixe+deux(n)+c.extension}
@@ -15,9 +15,22 @@ function lectSonde(src){if(!src)return Promise.resolve(null);return new Promise(
 const CLE_FIN='heartlock-jeu-termine';
 function lectFini(){if(LECT.fin)return true;try{return localStorage.getItem(CLE_FIN)==='1'}catch(e){return false}}
 const lectVisible=n=>lectFini()||!lectCfg().secretes.includes(n);
-function lectDebloquer(){const deja=lectFini();LECT.fin=true;try{localStorage.setItem(CLE_FIN,'1')}catch(e){}
- if(LECT.cachees&&LECT.cachees.length){const cour=LECT.pistes[LECT.i];LECT.pistes.push(...LECT.cachees);LECT.cachees=[];LECT.pistes.sort((a,b)=>a.n-b.n);if(cour)LECT.i=LECT.pistes.indexOf(cour);lectRendu()}
- return !deja&&lectCfg().secretes.length>0}
+/* Pistes bonus : le dossier playlist.bonus.dossier (par défaut theme/musique/playlist/bonus/).
+   Elles ne sont même pas cherchées tant que le jeu n'est pas terminé : invisibles et impossibles à lire avant.
+   Leur numérotation suit la playlist : piste-08.mp3, piste-09.mp3… */
+let bonusCharge=null;
+function lectChargerBonus(){if(bonusCharge)return bonusCharge;bonusCharge=(async()=>{const c=lectCfg();if(!c.bonus||c.fichiers)return 0;
+ const pris=new Set([...LECT.pistes,...(LECT.cachees||[])].map(p=>p.n));let n=PLAYLIST.length+1,ajout=[],rate=0;
+ while(n<=c.max&&rate<3){if(pris.has(n)){n++;continue}const src=c.bonus+c.prefixe+deux(n)+c.extension;const d=await lectSonde(src);
+  if(d===null||d===undefined){rate++;n++;continue}rate=0;ajout.push({n,titre:c.titres[n]||c.titres[deux(n)]||'Piste bonus '+n,par:'',src,duree:d,ok:true,bonus:true});n++}
+ if(ajout.length){const cour=LECT.pistes[LECT.i];LECT.pistes.push(...ajout);LECT.pistes.sort((a,b)=>a.n-b.n);if(cour)LECT.i=LECT.pistes.indexOf(cour);lectRendu()}
+ return ajout.length})();return bonusCharge}
+/* Fin du jeu : débloque les pistes secrètes et les pistes bonus. Renvoie le nombre de nouvelles pistes (promesse). */
+async function lectDebloquer(){const deja=lectFini();LECT.fin=true;try{localStorage.setItem(CLE_FIN,'1')}catch(e){}
+ let nb=0;if(LECT.cachees&&LECT.cachees.length){nb+=LECT.cachees.length;const cour=LECT.pistes[LECT.i];LECT.pistes.push(...LECT.cachees);LECT.cachees=[];LECT.pistes.sort((a,b)=>a.n-b.n);if(cour)LECT.i=LECT.pistes.indexOf(cour);lectRendu()}
+ if(!LECT.pret){await lectInit();nb=LECT.pistes.filter(p=>p.bonus||lectCfg().secretes.includes(p.n)).length}
+ else nb+=await lectChargerBonus();
+ return deja?0:nb}
 async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();LECT.vol=c.volume;
  LECT.pistes=PLAYLIST.map((p,k)=>({n:k+1,titre:p[0],par:p[2],src:lectSrc(k+1),duree:undefined,ok:null}));
  LECT.a=new Audio();LECT.a.preload='auto';
@@ -28,6 +41,7 @@ async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();L
  for(let n=LECT.pistes.length+1;n<=(c.fichiers?c.fichiers.length:c.max);n++){const src=lectSrc(n);const d=await lectSonde(src);if(d===null||d===undefined)break;
   LECT.pistes.push({n,titre:c.titres[n]||c.titres[deux(n)]||'Piste '+n,par:'',src,duree:d,ok:true})}
  LECT.cachees=LECT.pistes.filter(p=>!lectVisible(p.n));LECT.pistes=LECT.pistes.filter(p=>lectVisible(p.n));
+ if(lectFini())await lectChargerBonus();
  lectRendu()}
 const lectJoue=()=>!!(LECT.a&&!LECT.a.paused&&!LECT.a.ended);
 function lectVolume(){if(LECT.a)LECT.a.volume=Math.min(1,LECT.vol*(typeof VOL!=='undefined'?VOL.general:1))}
@@ -53,7 +67,7 @@ function lecteur(){lectInit();const L=$('#lecteur');L.hidden=false;lectRendu()}
 function lectRendu(){const L=$('#lecteur');if(!L||L.hidden)return;const p=LECT.pistes[LECT.i]||{};
  $('#lpNum').textContent=p.n?deux(p.n):'';$('#lpTitre').textContent=p.titre||'Chargement…';$('#lpPar').textContent=p.par?'Ajouté par '+p.par:(p.n?'Piste ajoutée au dossier':'');
  const Li=$('#lpListe');Li.innerHTML='';LECT.pistes.forEach((q,k)=>{const b=el('button','lp-piste'+(k===LECT.i?' cour':'')+(q.ok===false?' absente':'')+(k===LECT.i&&lectJoue()?' joue':''),
-  `<span class="lp-n">${deux(q.n)}<i class="eq"><b></b><b></b><b></b></i></span><span class="lp-t">${q.titre}<small>${q.ok===false?'Fichier à ajouter : '+lectNom(q.n):(q.par?'Ajouté par '+q.par:'Ajoutée au dossier')}</small></span><span class="lp-d">${q.ok===false?'—':mmss(q.duree)}</span>`);
+  `<span class="lp-n">${deux(q.n)}<i class="eq"><b></b><b></b><b></b></i></span><span class="lp-t">${q.titre}<small>${q.ok===false?'Fichier à ajouter : '+lectNom(q.n):(q.par?'Ajouté par '+q.par:(q.bonus?'Piste bonus':'Ajoutée au dossier'))}</small></span><span class="lp-d">${q.ok===false?'—':mmss(q.duree)}</span>`);
   b.type='button';b.onclick=()=>k===LECT.i&&LECT.a.getAttribute('src')?lectBascule():lectJouer(k);Li.append(b)});
  if(!LECT.pistes.length)Li.append(el('p','jl','Recherche des chansons…'));
  $('#lpVol').value=LECT.vol;lectEtat();lectTemps()}

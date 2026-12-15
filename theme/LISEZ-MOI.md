@@ -87,11 +87,14 @@ Pour mettre tes chansons, **dépose les fichiers dans `musique/playlist/`** avec
 - Pendant que la playlist joue, la musique de fond du jeu se met en pause. Elle reprend quand tu arrêtes la playlist.
 - Les titres et les noms « Ajouté par » des sept premières chansons viennent de l'histoire (énigme 1) : ils ne changent pas avec les fichiers.
 
-## Piste secrète de la playlist
+## Pistes bonus de la playlist
 
-`piste-08.mp3` est une piste bonus : elle n'apparaît pas dans le lecteur, et on ne peut pas la lire, tant que le jeu n'a pas été terminé. Elle se débloque à l'écran final (un message le signale), puis reste disponible dans ce navigateur, même si on rejoue.
+Dépose les pistes bonus dans `musique/playlist/bonus/`, numérotées à la suite de la playlist : `piste-08.mp3`, `piste-09.mp3`…
 
-Les pistes secrètes se règlent dans `theme.js` : `playlist.pistesSecretes: [8]`. Pour en cacher plusieurs : `[8, 9]`. Pour n'en cacher aucune : `[]`.
+- Tant que le jeu n'a pas été terminé, le lecteur ne les cherche même pas : elles sont invisibles et impossibles à lire.
+- À l'écran final, elles se débloquent avec le message « Piste(s) bonus débloquée(s) ». Elles restent ensuite disponibles dans ce navigateur, même si on rejoue.
+- Sans titre, elles s'appellent « Piste bonus 8 », « Piste bonus 9 »… Pour leur donner un titre : dans `theme.js`, `playlist.titres`, par exemple `8: 'Mon titre'`.
+- Le dossier se règle dans `theme.js` : `playlist.bonus.dossier`. `bonus: null` désactive les bonus.
 
 ## Deux vidéos différentes
 
