@@ -191,7 +191,8 @@ window.THEME = {
     extension: '.mp3',
     volume: 0.85,
     titres: {
-      // 8: 'Ma chanson préférée',
+       8: 'Ca ou Seine',
+       9: 'Tuk Tuk Love (GL version)'
     },
 
     // Pistes bonus : dépose-les dans ce dossier, numérotées à la suite de la playlist
