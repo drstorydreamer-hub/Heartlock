@@ -113,7 +113,7 @@ window.THEME = {
      Remplace theme/video/fin.mp4 par ta vidéo, ou indique un autre fichier.
      Plusieurs vidéos à la suite : video: ['theme/video/fin-1.mp4', 'theme/video/fin-2.mp4']
      null = pas de vidéo de fin. */
-  fin: { video: 'theme/video/fin.mp4' },
+  fin: { video: ['theme/video/fin.mp4', 'theme/video/heartlock_credits.mp4'] },
 
   /* ---------- Fouilles ----------
      L'image à fouiller et les zones où l'on peut toucher.
