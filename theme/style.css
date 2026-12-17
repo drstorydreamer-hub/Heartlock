@@ -123,7 +123,8 @@ button.ligne:hover{background:#fff1f6}
 .fouille .spot{position:absolute;display:block;border-radius:14px;background:transparent}
 .fouille .spot .halo{position:absolute;inset:0;border-radius:inherit;background:var(--imper)}
 .spot{cursor:pointer;outline:none}
-.spot .halo{opacity:0;transition:opacity .2s;animation:halo 2.2s infinite}
+/* Zones de fouille complètement invisibles : aucun carré, aucun clignotement. */
+.spot .halo{display:none}
 @keyframes halo{0%,100%{opacity:.04}50%{opacity:.3}}
 /* Au survol de la souris : aucun carré. Au clavier, un simple contour montre la zone sélectionnée. */
 .spot:focus-visible{outline:3px solid var(--imper);outline-offset:2px}
