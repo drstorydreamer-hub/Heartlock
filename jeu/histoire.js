@@ -102,7 +102,7 @@ const S=[
  n("Kyle lève un sourcil, ce qui chez lui correspond à une crise de panique. La discussion supprimée est apparue sans ses heures, dans le désordre."),
  {puzzle:'p4'},
  {bg:'magasin',rain:.6},
- n("Dans le sweat de Tinn, deux objets. Un ticket de supérette, Soi 24. Et un selfie à la caisse, daté de 23 h 45 : Tinn pleure, Kyle tient le gâteau comme un nouveau-né."),
+ n("Dans le sweat de Tinn, deux objets. Un ticket de supérette, KotiKubn. Et un selfie à la caisse, daté de 23 h 45 : Tinn pleure, Kyle tient le gâteau comme un nouveau-né."),
  {puzzle:'p4b'},
  {strike:['sarawin','tinn'],x:'À 23 h 45, ils étaient en train d’acheter un gâteau.'},
  {clue:{id:'ticket',t:'Le ticket et le selfie',x:'Paiement à 23 h 44, selfie à 23 h 45, à 12 minutes à pied. Kyle et Tinn ne pouvaient pas revenir avant 23 h 57.'}},
