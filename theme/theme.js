@@ -193,8 +193,8 @@ window.THEME = {
     // Titre et « Ajouté par » des pistes au-delà de la 7 (pistes bonus comprises).
     // Forme complète : 8: { titre: 'Mon titre', par: 'Prénom' }   ou seulement le titre : 8: 'Mon titre'
     titres: {
-       8: { titre: 'ça ou seine', par: 'Cathy' },
-       9: { titre: 'Tuk tuk love (GL Version)', par: 'Marques' }
+       8: { titre: 'Tuk tuk love (GL Version)', par: 'Cathy' },
+       9: { titre: 'ça ou seine', par: 'Marques' }
     },
 
     // Pistes bonus : dépose-les dans ce dossier, numérotées à la suite de la playlist
