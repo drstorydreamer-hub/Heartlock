@@ -6,6 +6,8 @@
 const LECT={pistes:[],i:0,a:null,pret:false,vol:1};
 function lectCfg(){const P=(window.THEME||{}).playlist||{};return{secretes:(P.pistesSecretes||[]).map(Number),fichiers:P.fichiers||null,dossier:P.dossier??'theme/musique/playlist/',prefixe:P.prefixe??'piste-',extension:P.extension??'.mp3',volume:P.volume??.85,titres:P.titres||{},max:P.maximum??60,bonus:P.bonus===null?null:(P.bonus?.dossier??P.dossier_bonus??'theme/musique/playlist/bonus/')}}
 const deux=n=>String(n).padStart(2,'0');
+/* Titre et « Ajouté par » d'une piste au-delà de la playlist de l'histoire (theme.js, playlist.titres) */
+function lectInfo(n,defaut){const t=lectCfg().titres;const v=t[n]??t[deux(n)];if(v&&typeof v==='object')return{titre:v.titre||defaut,par:v.par||''};return{titre:v||defaut,par:''}}
 const mmss=s=>!isFinite(s)||s<0?'–:––':Math.floor(s/60)+':'+deux(Math.floor(s%60));
 function lectSrc(n){const c=lectCfg();if(c.fichiers)return c.fichiers[n-1]||null;return c.dossier+c.prefixe+deux(n)+c.extension}
 const lectNom=n=>{const c=lectCfg();return c.prefixe+deux(n)+c.extension}
@@ -22,7 +24,7 @@ let bonusCharge=null;
 function lectChargerBonus(){if(bonusCharge)return bonusCharge;bonusCharge=(async()=>{const c=lectCfg();if(!c.bonus||c.fichiers)return 0;
  const pris=new Set([...LECT.pistes,...(LECT.cachees||[])].map(p=>p.n));let n=PLAYLIST.length+1,ajout=[],rate=0;
  while(n<=c.max&&rate<3){if(pris.has(n)){n++;continue}const src=c.bonus+c.prefixe+deux(n)+c.extension;const d=await lectSonde(src);
-  if(d===null||d===undefined){rate++;n++;continue}rate=0;ajout.push({n,titre:c.titres[n]||c.titres[deux(n)]||'Piste bonus '+n,par:'',src,duree:d,ok:true,bonus:true});n++}
+  if(d===null||d===undefined){rate++;n++;continue}rate=0;ajout.push({n,...lectInfo(n,'Piste bonus '+n),src,duree:d,ok:true,bonus:true});n++}
  if(ajout.length){const cour=LECT.pistes[LECT.i];LECT.pistes.push(...ajout);LECT.pistes.sort((a,b)=>a.n-b.n);if(cour)LECT.i=LECT.pistes.indexOf(cour);lectRendu()}
  return ajout.length})();return bonusCharge}
 /* Fin du jeu : débloque les pistes secrètes et les pistes bonus. Renvoie le nombre de nouvelles pistes (promesse). */
@@ -39,7 +41,7 @@ async function lectInit(){if(LECT.pret)return;LECT.pret=true;const c=lectCfg();L
  LECT.a.addEventListener('error',()=>{const p=LECT.pistes[LECT.i];if(p&&LECT.a.getAttribute('src')){p.ok=false;lectRendu();lectSuivante(true)}});
  await Promise.all(LECT.pistes.map(async p=>{const d=await lectSonde(p.src);p.ok=d!==null;p.duree=d||undefined}));
  for(let n=LECT.pistes.length+1;n<=(c.fichiers?c.fichiers.length:c.max);n++){const src=lectSrc(n);const d=await lectSonde(src);if(d===null||d===undefined)break;
-  LECT.pistes.push({n,titre:c.titres[n]||c.titres[deux(n)]||'Piste '+n,par:'',src,duree:d,ok:true})}
+  LECT.pistes.push({n,...lectInfo(n,'Piste '+n),src,duree:d,ok:true})}
  LECT.cachees=LECT.pistes.filter(p=>!lectVisible(p.n));LECT.pistes=LECT.pistes.filter(p=>lectVisible(p.n));
  if(lectFini())await lectChargerBonus();
  lectRendu()}

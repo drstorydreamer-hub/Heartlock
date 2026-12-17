@@ -1,7 +1,7 @@
 /* ---------- Moteur du jeu ---------- */
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const CLE='escalier-c-v1', calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const neuf=()=>({i:0,clues:[],struck:[],ans:{},hints:0,log:[],son:true});
+const neuf=()=>({i:0,clues:[],struck:[],ans:{},hints:0,erreurs:0,log:[],son:true});
 let G=neuf(), bgCour=null, tapeFin=null, attendre=null, actifs={g:null,d:null}, bout='g';
 const sauve=()=>{try{localStorage.setItem(CLE,JSON.stringify(G))}catch(e){}};
 const charge=()=>{try{const v=JSON.parse(localStorage.getItem(CLE));return v&&v.i>0?v:null}catch(e){return null}};
@@ -150,7 +150,7 @@ function vuVideo(){const f=feuille('Album partagé « Anniv d’Ayaan »','Vidé
 
 /* --- Aide commune aux énigmes --- */
 function aide(f,lst){const b=el('div','indices'),z=el('div','indices');let k=0;const btn=bouton(`Demander un indice (${lst.length})`,()=>{z.append(el('p','',lst[k++]));G.hints++;sauve();if(k>=lst.length)btn.remove();else btn.textContent=`Indice suivant (${lst.length-k})`},'indice');btn.dataset.indice=1;b.append(z);f.append(b);return btn}
-function retour(f){const m=el('p','fb');m.setAttribute('role','status');f.append(m);return(t,ok)=>{m.textContent=t;m.className='fb '+(ok?'ok':'non');ding(!!ok);if(!ok){f.animate&&!calme&&f.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:180})}}}
+function retour(f){const m=el('p','fb');m.setAttribute('role','status');f.append(m);return(t,ok)=>{m.textContent=t;m.className='fb '+(ok?'ok':'non');ding(!!ok);if(!ok){G.erreurs=(G.erreurs||0)+1;sauve();f.animate&&!calme&&f.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:180})}}}
 function reussi(f,dit,titre,txt){dit(titre,true);son('victoire');f.querySelectorAll('.actions').forEach(a=>a.remove());const a=el('div','actions');a.innerHTML=txt?`<p style="flex-basis:100%;line-height:1.5;background:var(--papier)">${txt}</p>`:'';a.append(bouton('Continuer',()=>{ferme();suivant()}));f.append(a);f.parentElement.scrollTop=f.parentElement.scrollHeight}
 
 /* --- Saisie lettre par lettre (énigmes 2 et 5) --- */
@@ -267,8 +267,16 @@ function videosFin(suite){const v=T.fin?.video;const L=(Array.isArray(v)?v:[v]).
  vid.addEventListener('ended',lance);vid.addEventListener('error',lance);
  o.querySelector('.vfin-passer').onclick=e=>{e.stopPropagation();vid.pause();lance()};lance()}
 function ecranFin(){videosFin(ecranFinal)}
+/* Score de fin : réglé dans theme.js (score) */
+function calculScore(){const R=Object.assign({depart:1000,indice:50,erreur:20,minimum:0,rangs:[]},T.score||{});
+ const h=G.hints||0,e=G.erreurs||0,pts=Math.max(R.minimum,R.depart-h*R.indice-e*R.erreur);
+ const rang=[...R.rangs].sort((a,b)=>b.a_partir_de-a.a_partir_de).find(r=>pts>=r.a_partir_de);
+ return{pts,max:R.depart,h,e,ph:h*R.indice,pe:e*R.erreur,rang:rang?.titre||''}}
+function blocScore(){const s=calculScore();const pl=(n,m)=>n+' '+m+(n>1?'s':'');
+ return`<div class="score"><span class="score-n">${s.pts}<small> / ${s.max}</small></span>${s.rang?`<b>${s.rang}</b>`:''}
+ <ul><li><span>${pl(s.h,'indice')}</span><span>−${s.ph}</span></li><li><span>${pl(s.e,'erreur')}</span><span>−${s.pe}</span></li></ul></div>`}
 function ecranFinal(){lectDebloquer().then(nb=>{if(nb)setTimeout(()=>toast(nb>1?'Pistes bonus débloquées':'Piste bonus débloquée',nb>1?nb+' chansons secrètes t’attendent dans la playlist.':'Une chanson secrète t’attend dans la playlist.'),1200)});const h=G.hints,m=h===0?'Aucun indice demandé. Kyle l’avait vu : tu l’as su avant tout le monde.':h<4?`${h} indice${h>1?'s':''} demandé${h>1?'s':''}. Le Club des Six garde ton numéro pour ses prochaines catastrophes.`:`${h} indices demandés. Ayaan garde ton nom dans son carnet : dernier pari gagné.`;
- videCast();$('#dlg').hidden=true;const z=$('#fin');z.hidden=false;z.innerHTML=`<p class="sur" style="color:var(--rose)">Affaire classée</p><h2>Tu le savais.</h2><p>${m}</p>`;const b=bouton('Rejouer l’enquête',()=>demande('Recommencer l’enquête depuis le début ?',reset));z.append(b);son('victoire');sauve()}
+ videCast();$('#dlg').hidden=true;const z=$('#fin');z.hidden=false;z.innerHTML=`<p class="sur" style="color:var(--rose)">Affaire classée</p><h2>Tu le savais.</h2>${blocScore()}<p>${m}</p>`;const b=bouton('Rejouer l’enquête',()=>demande('Recommencer l’enquête depuis le début ?',reset));z.append(b);son('victoire');sauve()}
 
 /* --- Carnet --- */
 let onglet='sus';

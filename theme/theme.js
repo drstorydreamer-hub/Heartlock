@@ -190,9 +190,11 @@ window.THEME = {
     prefixe: 'piste-',
     extension: '.mp3',
     volume: 0.85,
+    // Titre et « Ajouté par » des pistes au-delà de la 7 (pistes bonus comprises).
+    // Forme complète : 8: { titre: 'Mon titre', par: 'Prénom' }   ou seulement le titre : 8: 'Mon titre'
     titres: {
-       8: 'Ca ou Seine',
-       9: 'Tuk Tuk Love (GL version)'
+       8: { titre: 'ça ou seine', par: 'Cathy' },
+       9: { titre: 'Tuk tuk love (GL Version)', par: 'Marques' }
     },
 
     // Pistes bonus : dépose-les dans ce dossier, numérotées à la suite de la playlist
@@ -205,6 +207,23 @@ window.THEME = {
     // Pistes du dossier principal à cacher de la même façon jusqu'à la fin du jeu
     // (par exemple [8] pour piste-08.mp3 du dossier playlist/). [] = aucune.
     pistesSecretes: []
+  },
+
+  /* ---------- Score de fin ----------
+     Le joueur part de « depart » points. Chaque indice demandé retire « indice » points,
+     chaque mauvaise réponse retire « erreur » points. Le score ne descend pas sous « minimum ».
+     « rangs » : le titre affiché selon le score (du plus haut au plus bas). */
+  score: {
+    depart: 1000,
+    indice: 50,
+    erreur: 20,
+    minimum: 0,
+    rangs: [
+      { a_partir_de: 1000, titre: 'Détective légendaire' },
+      { a_partir_de: 800,  titre: 'Fin limier' },
+      { a_partir_de: 500,  titre: 'Détective en herbe' },
+      { a_partir_de: 0,    titre: 'Cupidon maladroit' }
+    ]
   },
 
   /* ---------- Musique et sons ----------
