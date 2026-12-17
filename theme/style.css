@@ -125,7 +125,8 @@ button.ligne:hover{background:#fff1f6}
 .spot{cursor:pointer;outline:none}
 .spot .halo{opacity:0;transition:opacity .2s;animation:halo 2.2s infinite}
 @keyframes halo{0%,100%{opacity:.04}50%{opacity:.3}}
-.spot:hover .halo,.spot:focus-visible .halo{opacity:.42;animation:none}
+/* Au survol de la souris : aucun carré. Au clavier, un simple contour montre la zone sélectionnée. */
+.spot:focus-visible{outline:3px solid var(--imper);outline-offset:2px}
 .spot.vu{cursor:default}.spot.vu .halo{display:none}
 .trouve{display:flex;flex-direction:column;gap:6px}
 .trouve div{background:#fff;padding:9px 12px;border-left:5px solid var(--imper);border-radius:4px 12px 12px 4px;line-height:1.4;animation:monte .3s}
